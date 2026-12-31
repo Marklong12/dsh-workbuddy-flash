@@ -1,0 +1,8 @@
+# dsh-workbuddy-flash bundle patch
+#
+# Registers one row in the profile's composition tree. `name` is resolved by the
+# cordis loader from the profile's node_modules (the package's `main` field).
+# Override the config in the profile's cordis.patch.yml by row id (see README).
+- insert:
+    - id: workbuddy-flash-proxy
+      name: dsh-workbuddy-flash

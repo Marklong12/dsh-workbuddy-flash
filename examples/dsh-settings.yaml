@@ -1,0 +1,24 @@
+# DSH 模型配置示例：把本插件启动的代理注册成一个 OpenAI 兼容 provider
+#
+# 合并到 ~/.dsh/settings.yaml（DSH 0.4.x 的 llm-pi-ai 插件配置）。
+# 前提：DSH 已加载 dsh-workbuddy-flash 插件，代理监听在 127.0.0.1:8787，
+# 且插件配置里的 apiKey 与下面 apiKeyEnv 指向的环境变量一致。
+#
+#   export WORKBUDDY_PROXY_KEY=sk-local-change-me
+#
+# llm-pi-ai 只读取环境变量里的 key，不会读取插件凭据。
+
+llm-pi-ai:
+  providers:
+    workbuddy:
+      apiKeyEnv: WORKBUDDY_PROXY_KEY
+      api: openai-completions
+      baseURL: http://127.0.0.1:8787/v1
+      models:
+        - id: deepseek-v4.1-flash
+        - id: deepseek-flash
+
+# 可选：把这个 provider 设为 DSH 的默认模型
+agent-default-model:
+  provider: workbuddy
+  model: deepseek-v4.1-flash
