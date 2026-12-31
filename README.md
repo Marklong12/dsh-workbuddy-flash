@@ -124,8 +124,7 @@ dsh web --dump-config | grep -A2 'workbuddy-flash-proxy'
 {
   "deepseek-flash": "deepseek-v4.1-flash",
   "deepseek-flash-latest": "deepseek-v4.1-flash",
-  "flash": "deepseek-v4.1-flash",
-  "deepseek-v4.1-flash-sg": "deepseek-v4.1-flash"
+  "flash": "deepseek-v4.1-flash"
 }
 ```
 
